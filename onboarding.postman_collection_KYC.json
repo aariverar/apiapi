@@ -1,0 +1,1910 @@
+{
+	"info": {
+		"_postman_id": "37ad6297-0e59-485f-a589-2d6132480530",
+		"name": "onboarding",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "translations",
+			"item": [
+				{
+					"name": "get key",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "DCP",
+								"type": "default"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-ES",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-translations/v2/internationalization/download/ONBOARDING_WEB/latest/mb_mc_onboarding_name_legal_disclaimer",
+							"protocol": "https",
+							"host": [
+								"api",
+								"dev",
+								"wp",
+								"ods",
+								"opendigitalservices",
+								"com"
+							],
+							"path": [
+								"ods-api-gateway",
+								"ods-api-translations",
+								"v2",
+								"internationalization",
+								"download",
+								"ONBOARDING_WEB",
+								"latest",
+								"mb_mc_onboarding_name_legal_disclaimer"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Intro Screen",
+			"item": [
+				{
+					"name": "document-types",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "DCP",
+								"type": "default"
+							},
+							{
+								"key": "accesstoken",
+								"value": "TOKEN_CLIENT_1",
+								"type": "default",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{onbMiscBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/document-types",
+							"host": [
+								"{{onbMiscBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"document-types"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "00. Get Status",
+			"item": [
+				{
+					"name": "getStatus",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbProgressIdName\", pm.response.headers.get(\"onbProgressId\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "DCP",
+								"type": "default"
+							},
+							{
+								"key": "accessToken",
+								"value": "{{accessTokenOnbDcp}}",
+								"type": "default"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-GB",
+								"type": "default",
+								"disabled": true
+							},
+							{
+								"key": "applicationLocale",
+								"value": "en-GB",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/onboarding/status",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"onboarding",
+								"status"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "01. Name",
+			"item": [
+				{
+					"name": "Get Name Configuration",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "{{bankId}}",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/name_config",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"name_config"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbProgressIdName\", pm.response.headers.get(\"onbProgressId\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "BankId",
+								"value": "{{bankId}}",
+								"type": "default"
+							},
+							{
+								"key": "feature",
+								"value": "onboarding",
+								"type": "default"
+							},
+							{
+								"key": "applicationLocale",
+								"value": "en-GB",
+								"type": "default"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"alias\": \"alias\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/name",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"name"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "02. nationality",
+			"item": [
+				{
+					"name": "countries",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "DCP",
+								"type": "default"
+							},
+							{
+								"key": "accessToken",
+								"value": "TOKEN_CLIENT_1",
+								"type": "default",
+								"disabled": true
+							},
+							{
+								"key": "feature",
+								"value": "onboarding",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{onbMiscBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/countries",
+							"host": [
+								"{{onbMiscBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"countries"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "confirm nationality",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbProgressIdNationality\", pm.response.headers.get(\"onbProgressId\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "{{bankId}}",
+								"type": "default"
+							},
+							{
+								"key": "onbProgressId",
+								"value": "{{onbProgressIdName}}",
+								"type": "default"
+							},
+							{
+								"key": "onbProgressId",
+								"value": "WIFZQ+hkQQMQ6nGkXymAFJJ3+YQUgWf0BrMEjOjIWHr5ECXa7ujTjE1TqLVFwylw8DKoqHmLAHogxYSZH4N2uvnsNin5UMaPcSWcuEuu3848LtYfCBvVqiu/HJQzcwXWOoOTBWrTcItORTRoQ22DL/hraRNHMiJMKJX1/mVgzxC86usl01QXzP9qWibaQFQbrudA3uWT6VwooTl8PrUYCiU89y0Q7ITiHG90b0M=",
+								"type": "default",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nationality\": \"ES\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/nationality",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"nationality"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "03. Document",
+			"item": [
+				{
+					"name": "Get Document Configuration",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "BankId",
+								"value": "DCP",
+								"type": "default"
+							},
+							{
+								"key": "Onbprogressid",
+								"value": "{{onbProgressIdNationality}}",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/document_config",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"document_config"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Document",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbProgressIdDocument\", pm.response.headers.get(\"onbProgressId\"));",
+									"// Obtiene el cuerpo de la solicitud como objeto",
+									"const requestBody = JSON.parse(pm.request.body.raw);",
+									"// Guarda el documentId como variable global",
+									"pm.globals.set(\"onbDocumentId\", requestBody.documentId);",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "BankId",
+								"value": "{{bankId}}",
+								"type": "default"
+							},
+							{
+								"key": "Onbprogressid",
+								"value": "{{onbProgressIdNationality}}",
+								"type": "default"
+							},
+							{
+								"key": "onbProgressId",
+								"value": "WIFbTvJge0UI8mKlWC+FFYdj4sRX1he1QPFc2bSKMzL5SWaQ6JPVzE8SrapFz3lx6j71vGCEViJjlMbGGNwu+uL5PTveYID8Mi2auk3hloInYo5tTUWF6Xn9WOwBEluRP5iZH2nyf4t/aC1gBHWbSYQSeQpIb3oDcMjEgSU3nUX0+ukp0FUSy/FsODzOQBlVruhHma3f6UQoryQ/L7Rbgquwz/KrmfeIBrwV90mnQCF56osxTFkzjuFZI6/8+ZzIGK8LMmXCdVUv/67Q72Af5jaAHHYQbNeFyWr1AIU2iLbyET9fggUGOG0EghZXwwJ9pCnBY1szTBI=",
+								"type": "default",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"documentId\": \"11100001Z\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/document",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"document"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04. phone",
+			"item": [
+				{
+					"name": "phone-prefixes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "DCP",
+								"type": "default"
+							},
+							{
+								"key": "accessToken",
+								"value": "TOKEN_CLIENT_1",
+								"type": "default",
+								"disabled": true
+							},
+							{
+								"key": "feature",
+								"value": "onboarding",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{onbMiscBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/phone_prefixes",
+							"host": [
+								"{{onbMiscBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"phone_prefixes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Phone",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbProgressIdPhone\", pm.response.headers.get(\"onbProgressId\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "BankId",
+								"value": "{{bankId}}",
+								"type": "default"
+							},
+							{
+								"key": "Onbprogressid",
+								"value": "{{onbProgressIdDocument}}",
+								"type": "default"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mobileNumber\": \"666444555\",\n    \"internationalCode\": \"34\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/phone",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"phone"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "05. email",
+			"item": [
+				{
+					"name": "ACCESS CONTROL",
+					"item": [
+						{
+							"name": "WAITING LIST OPEN ERROR NOT_ALLOWED_YET",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP_NOT_ALLOWED_YET",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"NOT_ALLOWED_YET@TEST.OK\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "WAITING LIST OPEN ERROR ACCESS_CONTROL_OPEN",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP_ACCESS_CONTROL_OPEN",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"ACCESS_CONTROL_OPEN@TEST.OK\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "WAITING LIST CLOSED ERROR ACCESS_CONTROL_CLOSED",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP_ACCESS_CONTROL_CLOSED",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"ACCESS_CONTROL_CLOSED@TEST.OK\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "WAITING LIST OPEN OK",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP_ALLOWED_WL_OPEN",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"ALLOWED_WITH_WL_OPEN@TEST.OK\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "WAITING LIST CLOSED OK",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP_ALLOWED_WL_CLOSED",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"ALLOWED_WITH_WL_CLOSED@TEST.OK\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "WITHOUT ACCESS CONTROL",
+					"item": [
+						{
+							"name": "fakeOtp client",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"yacliente@test.ok\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "fakeOtp prospect",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"yaprospect@test.ok\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "fakeotp cliente different mail",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"yaclientediferentemail@test.ok\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verify Email Otp INVALID",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "bankId",
+										"value": "DCP",
+										"type": "default"
+									},
+									{
+										"key": "onbProgressId",
+										"value": "{{onbProgressIdPhone}}",
+										"type": "default"
+									},
+									{
+										"key": "otpId",
+										"value": "asdfasdfasdf",
+										"type": "default"
+									},
+									{
+										"key": "otpValue",
+										"value": "INVALID",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"any@test.ok\",\n    \"consentValue\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://api.dev.wp.ods.opendigitalservices.com/ods-api-gateway/ods-api-onboarding-exp/v1/c42de5283b701d1e294fe6581fffb/email",
+									"protocol": "https",
+									"host": [
+										"api",
+										"dev",
+										"wp",
+										"ods",
+										"opendigitalservices",
+										"com"
+									],
+									"path": [
+										"ods-api-gateway",
+										"ods-api-onboarding-exp",
+										"v1",
+										"c42de5283b701d1e294fe6581fffb",
+										"email"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Get Email Configuration",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "DCP",
+								"type": "default"
+							},
+							{
+								"key": "onbProgressId",
+								"value": "{{onbProgressIdPhone}}",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/email_config",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"email_config"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send otp ok",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbOtpId\", JSON.parse(pm.request.body.raw).otpId);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "{{bankId}}",
+								"type": "default"
+							},
+							{
+								"key": "onbProgressId",
+								"value": "{{onbProgressIdPhone}}",
+								"type": "default"
+							},
+							{
+								"key": "applicationLocale",
+								"value": "es-ES",
+								"type": "default"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test00001@test.str\",\n    \"consentValue\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/email",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"email"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Email Otp",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbProgressIdEmail\", pm.response.headers.get(\"onbProgressId\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "{{bankId}}",
+								"type": "default"
+							},
+							{
+								"key": "onbProgressId",
+								"value": "{{onbProgressIdPhone}}",
+								"type": "default"
+							},
+							{
+								"key": "otpId",
+								"value": "e36dY3viY5MFTqWnaarFEu_iSTTKCamf8iidb5Pe6U8=",
+								"type": "default"
+							},
+							{
+								"key": "otpValue",
+								"value": "0EA3R5",
+								"type": "default"
+							},
+							{
+								"key": "applicationLocale",
+								"value": "es-ES",
+								"type": "default"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test00001@test.str\",\n    \"consentValue\": false\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/email",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"email"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "06. Credentials",
+			"item": [
+				{
+					"name": "Confirm credentials",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Obtiene el cuerpo de la solicitud como objeto",
+									"const requestBody = JSON.parse(pm.request.body.raw);",
+									"// Guarda el password como variable global",
+									"pm.globals.set(\"onbPassword\", requestBody.password);",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "BankId",
+								"value": "{{bankId}}",
+								"type": "default"
+							},
+							{
+								"key": "Onbprogressid",
+								"value": "{{onbProgressIdEmail}}",
+								"type": "default"
+							},
+							{
+								"key": "feature",
+								"value": "onboarding",
+								"type": "default"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"password\": \"A28a.!\",\n    \"customerSessionId\": \"c72c5d3b-59a9-4c9b-ae74-883c007a119a\",\n    \"deviceInformation\": {\n        \"deviceUUID\": \"d05ec5a2-b255-4f07-8fd1-469604338e38\",\n        \"mobileDeviceInfo\": {\n            \"device\": \"string\",\n            \"platform\": \"ANDROID\",\n            \"rooted\": true,\n            \"version\": \"1.1.1\",\n            \"osVersion\": \"2.0.0\",\n            \"biometryUpdated\": true\n        },\n        \"sessionId\": \"1\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/c42de5283b701d1e294fe6581fffb/credentials",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"c42de5283b701d1e294fe6581fffb",
+								"credentials"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "1 - LOGIN USER - Password position",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"positionstring=\"\"+jsonData.positions;",
+									"",
+									"pwdstring=positionstring.replace(new RegExp(\",\", \"g\"), \"\");",
+									"positionstring=positionstring.replace(new RegExp(\",\", \"g\"), \"\\\",\\\"\");",
+									"",
+									"positionstring =\"\\[\\\"\"+positionstring+\"\\\"\\]\";",
+									"postman.setEnvironmentVariable(\"positions\", positionstring);",
+									"postman.setEnvironmentVariable(\"pwd\", pwdstring);",
+									"",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"type": "text",
+								"value": "application/json"
+							},
+							{
+								"key": "accessToken",
+								"type": "text",
+								"value": "undefined"
+							},
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json; charset=utf-8"
+							},
+							{
+								"key": "Origin",
+								"type": "text",
+								"value": "https://mb-ui-frame-es.stg.ok-cloud.net"
+							},
+							{
+								"key": "Referer",
+								"type": "text",
+								"value": "https://mb-ui-frame-es.stg.ok-cloud.net/profile/login"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"documentType\":\"dni\",\"username\":\"{{onbDocumentId}}\"}"
+						},
+						"url": {
+							"raw": "{{authApiBaseUrl}}/authentication/users/password-positions",
+							"host": [
+								"{{authApiBaseUrl}}"
+							],
+							"path": [
+								"authentication",
+								"users",
+								"password-positions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2 - LOGIN USER - Login Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"accessTokenOnbDcp\", JSON.parse(responseBody).accessToken);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"type": "text",
+								"value": "application/json"
+							},
+							{
+								"key": "accessToken",
+								"type": "text",
+								"value": "undefined",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							},
+							{
+								"key": "Origin",
+								"type": "text",
+								"value": "https://mb-ui-frame-es.stg.ok-cloud.net"
+							},
+							{
+								"key": "Referer",
+								"type": "text",
+								"value": "https://mb-ui-frame-es.stg.ok-cloud.net/profile/login"
+							},
+							{
+								"key": "bankId",
+								"value": "OK_ES",
+								"type": "default"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"geolocation\": \"test\",\n\t\"userIP\": \"193.160.0.1\",\n\t\"deviceInformation\": {\n\t\t\"deviceUUID\": \"d05ec5a2-b255-4f07-8fd1-469604338e38\",\n\t\t\"webDeviceInfo\": {\n\t\t\t\"version\": \"Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.100 Safari/537.36\"\n\t\t}\n\t},\n    \"documentType\": \"dni\",\n    \"username\": \"{{onbDocumentId}}\",\n    \"password\": \"{{onbPassword}}\",\n    \"passwordPosition\": [\"*\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{authApiBaseUrl}}/authentication/login",
+							"host": [
+								"{{authApiBaseUrl}}"
+							],
+							"path": [
+								"authentication",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "8 - Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"pm.environment.set(\"caseId\", jsonData.idCase);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Primera llamada - Validate Token",
+									"pm.sendRequest({",
+									"    url: 'https://ods-authentication-service-mc.qa.ok-cloud.net/auth/tokens/validate',",
+									"    method: 'POST',",
+									"    header: {",
+									"        'Content-Type': 'application/json'",
+									"    },",
+									"    body: {",
+									"        mode: 'raw',",
+									"        raw: JSON.stringify({",
+									"            \"accessToken\": pm.variables.get(\"accessTokenOnbDcp\")",
+									"        })",
+									"    }",
+									"}, function (err, responseValidate) {",
+									"    if (err) {",
+									"        console.error(err);",
+									"    } else {",
+									"        console.log(\"Token validation response:\", responseValidate.json());",
+									"        ",
+									"        // Segunda llamada - Login",
+									"        pm.sendRequest({",
+									"            url: 'https://ods-authentication-service-mc.qa.ok-cloud.net/auth/login',",
+									"            method: 'POST',",
+									"            header: {",
+									"                'Content-Type': 'application/json'",
+									"            },",
+									"            body: {",
+									"                mode: 'raw',",
+									"                raw: JSON.stringify({",
+									"                    \"documentType\": \"service\",",
+									"                    \"password\": \"3a7b29cd006e9594e60639b7ec431dd78c4423a2e54b961bb208c52c5860\",",
+									"                    \"passwordPosition\": [\"*\"],",
+									"                    \"username\": \"ods-api-onboarding-exp-mc-pw-qa\"",
+									"                })",
+									"            }",
+									"        }, function (err, responseLoginServiceUser) {",
+									"            if (err) {",
+									"                console.error(err);",
+									"            } else {",
+									"                var serviceUserAccessToken = responseLoginServiceUser.json().accessToken;",
+									"                pm.environment.set(\"serviceAccessToken\", serviceUserAccessToken);",
+									"",
+									"                var identityToken = responseValidate.json().identityToken;",
+									"                pm.environment.set(\"identityTokenOnbDcp\", identityToken);",
+									"",
+									"                const [header, payload, signature] = identityToken.split('.');",
+									"                console.log(JSON.parse(atob(payload)).coreUserId);",
+									"                var coreUserId = JSON.parse(atob(payload)).coreUserId;",
+									"",
+									"                // Tercera llamada - Get Cases",
+									"                pm.sendRequest({",
+									"                    url: pm.variables.get(\"bpmBaseUrl\") + 'case_management/v2/cases?type=ONB&status=IN_PROGRESS&_limit=1&customer_id=' + coreUserId,",
+									"                    method: 'GET',",
+									"                    header: {",
+									"                        'accessToken': serviceUserAccessToken,",
+									"                        'Content-Type': 'application/json'",
+									"                    }",
+									"                }, function (err, responseCases) {",
+									"                    if (err) {",
+									"                        console.error(err);",
+									"                    } else {",
+									"                        console.log(\"Cases response:\", responseCases.json());",
+									"                        const jsonData = responseCases.json();",
+									"                        pm.globals.set(\"caseIdOnbDcp\", jsonData[0].idCase);",
+									"                    }",
+									"                });",
+									"            }",
+									"        });",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accessToken",
+								"value": "{{serviceAccessToken}}"
+							},
+							{
+								"key": "bankid",
+								"value": "OK_ES",
+								"disabled": true
+							},
+							{
+								"key": "originalIdentitytoken",
+								"value": "eyJ1c2VybmFtZSI6ImJwbV9lc19kZXYiLCJkb2N1bWVudFR5cGUiOiJzZXJ2aWNlIiwidDI0Q3VzdG9tZXJJZCI6IjEwMzUyMDIyMzgiLCJ0MjRVc2VySWQiOiJUX0JQTVVTRVJfRVMiLCJhYWFVc2VySWQiOiJicG1fZXNfZGV2IiwiY29yZVVzZXJJZCI6IkJIdlRQUlZTZDMzOGlmN1hzWlZYSmx5VktFNzg4MFB3TWxETVd5TUdDTE09IiwiY291bnRyeSI6IkVTIiwiY2hhbm5lbCI6IlBXIiwic2Vzc2lvbklkIjoibG83bS03NEowa3pNRVFUQ2hDZ1JZQVp2MllHLXBhLUIwbWxqX1pBQjBVVT0iLCJhcHBJZCI6IiIsImFnZW50SWQiOiIiLCJyb2xlcyI6WyJhZ2VuY3ktbWFuYWdlciIsImJwbSIsIkNNX05PX0NMSUVOVF9URUFNIiwiQ1JNX1dSSVRFIiwiQ1JNX1JFQUQiLCJET0NVU0lHTl9NQU5BR0VSIiwiQ09NUE9TSVRJT05fTUFOQUdFUiIsIkJJT01FVFJJQ1MiLCJGQ01fV1JBUFBFUiIsIkZDTV9JTkNPTUVTIiwiSU5WSVRBVElPTiIsIlNFQVJDSF9DT0VYSVNURU5DRV9EQVRBIiwicmlzayIsIkZDTV9QRVAiXSwiY29uZmlkZW50aWFsaXR5TGV2ZWwiOjAsImFnZW50Q29uZmlkZW50aWFsaXR5TGV2ZWwiOjAsImJhbmtJZCI6Ik9LX0VTIiwiYWxnIjoiSFMyNTYifQ"
+							},
+							{
+								"key": "identitytoken",
+								"value": "",
+								"type": "default",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"COMPLETED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{bpmBaseUrl}}case_management/v1/cases/{{caseIdOnbDcp}}/steps/product-selection",
+							"host": [
+								"{{bpmBaseUrl}}case_management"
+							],
+							"path": [
+								"v1",
+								"cases",
+								"{{caseIdOnbDcp}}",
+								"steps",
+								"product-selection"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "13 - Videocall",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"pm.environment.set(\"caseId\", jsonData.idCase);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accessToken",
+								"value": "{{serviceAccessToken}}"
+							},
+							{
+								"key": "bankid",
+								"value": "OK_ES",
+								"disabled": true
+							},
+							{
+								"key": "originalIdentitytoken",
+								"value": "{{identityTokenOnbDcp}}"
+							},
+							{
+								"key": "identitytoken",
+								"value": "",
+								"type": "default",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"COMPLETED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{bpmBaseUrl}}case_management/v1/cases/{{caseIdOnbDcp}}/steps/videocall",
+							"host": [
+								"{{bpmBaseUrl}}case_management"
+							],
+							"path": [
+								"v1",
+								"cases",
+								"{{caseIdOnbDcp}}",
+								"steps",
+								"videocall"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getStatus",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbProgressIdName\", pm.response.headers.get(\"onbProgressId\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "DCP",
+								"type": "default"
+							},
+							{
+								"key": "accessToken",
+								"value": "{{accessTokenOnbDcp}}",
+								"type": "default"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-GB",
+								"type": "default",
+								"disabled": true
+							},
+							{
+								"key": "applicationLocale",
+								"value": "en-GB",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/onboarding/status",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"onboarding",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "14 - KYC",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"pm.environment.set(\"caseId\", jsonData.idCase);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accessToken",
+								"value": "{{serviceAccessToken}}"
+							},
+							{
+								"key": "bankid",
+								"value": "OK_ES",
+								"disabled": true
+							},
+							{
+								"key": "originalIdentitytoken",
+								"value": "{{identityTokenOnbDcp}}"
+							},
+							{
+								"key": "identitytoken",
+								"value": "",
+								"type": "default",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"COMPLETED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{bpmBaseUrl}}case_management/v1/cases/{{caseIdOnbDcp}}/steps/kyc",
+							"host": [
+								"{{bpmBaseUrl}}case_management"
+							],
+							"path": [
+								"v1",
+								"cases",
+								"{{caseIdOnbDcp}}",
+								"steps",
+								"kyc"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "15 - upload-documents",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"pm.environment.set(\"caseId\", jsonData.idCase);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accessToken",
+								"value": "{{serviceAccessToken}}"
+							},
+							{
+								"key": "bankid",
+								"value": "OK_ES",
+								"disabled": true
+							},
+							{
+								"key": "originalIdentitytoken",
+								"value": "{{identityTokenOnbDcp}}"
+							},
+							{
+								"key": "identitytoken",
+								"value": "",
+								"type": "default",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"COMPLETED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{bpmBaseUrl}}case_management/v1/cases/{{caseIdOnbDcp}}/steps/upload-documents",
+							"host": [
+								"{{bpmBaseUrl}}case_management"
+							],
+							"path": [
+								"v1",
+								"cases",
+								"{{caseIdOnbDcp}}",
+								"steps",
+								"upload-documents"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "09. KYC",
+			"item": [
+				{
+					"name": "Get KYC Configuration",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"onbProgressIdNationality\", pm.response.headers.get(\"onbProgressId\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "bankId",
+								"value": "DCP",
+								"type": "default",
+								"disabled": true
+							},
+							{
+								"key": "accessToken",
+								"value": "{{accessTokenOnbDcp}}",
+								"type": "default"
+							},
+							{
+								"key": "onbProgressId",
+								"value": "WIFbTvJge0UI8mKlWC+FFYdj4sRX1he1QPFc2bSKMzL5SWaQ6JPVzE8SrapFz3lx6j71vGCEViJjlMbGGNwu+uL5PTveYID8Mi2auk3hloInYo5tTUWF6Xn9WOwBEluRP5iZH2nyf4t/aC1gBHWbSYQSeQpIb3oDcMjEgSU3nUX0+ukp0FUSy/FsODzOQBlVruhHma3f6UQoryQ/L7Rbgquwz/KrmfeIBrwV90mnQCF56osxTFkzjuFZI6/8+ZzIGK8LMmXCdVUv/67Q72Af5jaAHHYQbNeFyWr1AIU2iLbyET9fggUGOG0EghZXwwJ9pCnBY1szTBI=",
+								"type": "default",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{onboardingBaseUrl}}/v1/onboarding/kyc_config",
+							"host": [
+								"{{onboardingBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"onboarding",
+								"kyc_config"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "08. Identification",
+			"item": [
+				{
+					"name": "Get Intro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.globals.set(\"accessTokenOnb\", pm.response.json().accessToken);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accessToken",
+								"value": "{{accessToken}}",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{veridasBaseUrl}}/v1/videoselfie/intro",
+							"host": [
+								"{{veridasBaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"videoselfie",
+								"intro"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "consultar OTP ?¿",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accessToken",
+						"value": "xaGdmKklhH4qgs_HCQmqvaVS$mmLpuKHeGHrMPAWsa0="
+					},
+					{
+						"key": "bankId",
+						"value": "DCP"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Cookie",
+						"value": "AWSALBTG=KGcawcLcvfVv1/OauifyJHG7inYIZI01NiHgtBdQ0JranqoxKto0N+AFVp9siEd53uByuyQ8fsS17UYK4goYM9B9u1+FENHieK/aSG+7lXpSvOVSTRA+O8Vo5FAOP5KNYdrZ3JyLYFsz2RRUpiPdkYpGyrxLkpK6RTMcuKsU3dqn; AWSALBTGCORS=KGcawcLcvfVv1/OauifyJHG7inYIZI01NiHgtBdQ0JranqoxKto0N+AFVp9siEd53uByuyQ8fsS17UYK4goYM9B9u1+FENHieK/aSG+7lXpSvOVSTRA+O8Vo5FAOP5KNYdrZ3JyLYFsz2RRUpiPdkYpGyrxLkpK6RTMcuKsU3dqn"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"progressId\" : \"gc_-5PvWC9uMdp2jJH_8v2RJ9iY6jZwuVlrezbWLZR8=\"\n}"
+				},
+				"url": {
+					"raw": "https://ods-authorization-service-mc.qa.ok-cloud.net/authorize/testing/otp",
+					"protocol": "https",
+					"host": [
+						"ods-authorization-service-mc",
+						"qa",
+						"ok-cloud",
+						"net"
+					],
+					"path": [
+						"authorize",
+						"testing",
+						"otp"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "onbProgressId",
+			"value": "onbProgressId"
+		}
+	]
+}
